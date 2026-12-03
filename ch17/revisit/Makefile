@@ -1,14 +1,13 @@
 CC := gcc
-SRC :=
-TARGET := a.out
-CFLAGS := -Wall -Wextra -pedantic-errors -g -O0
+CPPFLAGS := -I. -MMD -MP
+CFLAGS := -Wall -Wextra -std=c99 -pedantic-errors -g -O0
+LDLIBS := -lm
 
-:PHONY: all clean
-all: $(TARGET)
+PROGS := $(patsubst %.c, %, $(wildcard *.c))
 
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) -o $@ $^
+.PHONY: all clean
+
+all: $(PROGS)
 
 clean:
-	rm -f $(TARGET)
-
+	$(RM) $(PROGS)

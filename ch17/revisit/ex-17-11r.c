@@ -1,6 +1,6 @@
 /* C Programming A Modern Approach
  * ex-17-11.c
- * 2026-04-28
+ * 2026-04-28, 2026-12-02
  *
  * Write the following function:
  * int count_occurrences (struct node *list, int n) ;
@@ -23,34 +23,57 @@ struct node {
   struct node *next;
 };
 
-int count_occurrences(struct node *list, int n)
+int count_occurrences(const struct node *list, int n)
 {
   int count = 0;
 
   while (list != NULL) {
-    if (list->value == n)
+    if (list->value == n) {
       count++;
+    }
     list = list->next;
   }
-
   return count;
+}
+
+static struct node *prepend_list(struct node *list, int n)
+{
+  struct node *node = malloc(sizeof(*node));
+  if (node == NULL) {
+    fprintf(stderr, "Error: Cannot assign memory.\n");
+    exit(EXIT_FAILURE);
+  }
+
+  node->value = n;
+  node->next = list;
+  return node;
+}
+
+static void free_list(struct node *list)
+{
+  struct node *node = list;
+
+  while (list != NULL) {
+    node = list->next;
+    free(list);
+    list = node;
+  }
 }
 
 int main(void)
 {
   struct node *list = NULL;
-  list = malloc(sizeof(struct node));
-  if (list == NULL) {
-    fprintf(stderr, "Error: cannot asign memory.\n");
-    exit(EXIT_FAILURE);
-  }
+  int n = 3;
 
-  int n = 3, count;
-  count = count_occurrences(list, n);
+  list = prepend_list(list, 3);
+  list = prepend_list(list, 2);
+  list = prepend_list(list, 7);
+  list = prepend_list(list, 3);
+  list = prepend_list(list, 1);
 
-  printf("%d appeared %d times.\n", n, count);
+  printf("%d appeared %d times.\n", n, count_occurrences(list, n));
 
-  free(list);
+  free_list(list);
 
   return 0;
 }
